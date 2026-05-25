@@ -1,11 +1,11 @@
 import logo from "../assets/img/ChatGPT Image 17 mag 2026, 19_59_08.png";
 import { NavLink } from "react-router-dom";
 import menu from "../data/menu-nav";
-import { useContext } from "react";
-import BudgetContext from "../context/BudgetContext";
+import { useBudget } from "../context/BudgetContext";
+
 
 export default function AppHeader() {
-  const { budgetMode, setbudgetMode, toggleBudgetMode } = useContext(BudgetContext);
+  const { budget, setBudget, toggleBudgetMode } = useBudget();
   return (
     <header>
       <nav className="navbar navbar-expand-lg ">
@@ -36,8 +36,8 @@ export default function AppHeader() {
             ))}
           </div>
         </div>
-        <button type="button" className={`btn ms-auto me-3 ${budgetMode ? "btn-light" : "btn-success"}`} onClick={toggleBudgetMode}>
-          <i className={`${budgetMode ? "bi bi-toggle-off" : "bi bi-toggle-on"}`}></i> Modalità Budget
+        <button type="button" className={`btn ms-auto me-3 ${budget ? "btn-light" : "btn-success"}`} onClick={toggleBudgetMode}>
+          <i className={`${budget ? "bi bi-toggle-off" : "bi bi-toggle-on"}`}></i> Modalità Budget
         </button>
 
 

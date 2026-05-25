@@ -5,21 +5,17 @@ import About from "./pages/AboutUs"
 import Layout from "./layout/Layout"
 import SingleProduct from "./pages/SingleProduct"
 import NotFound from "./pages/NotFound"
-import BudgetContext from "./context/BudgetContext"
-import { useState } from "react"
+import { BudgetProvider } from "./context/BudgetContext";
 
 function App() {
 
-  const [budgetMode, setBudgetMode] = useState(false)
 
-  function toggleBudgetMode() {
-    setBudgetMode(!budgetMode)
-  }
+
 
 
   return (
     <>
-      <BudgetContext.Provider value={{ budgetMode, setBudgetMode, toggleBudgetMode }}>
+      <BudgetProvider>
         <BrowserRouter>
           <Routes>
             <Route element={<Layout />}>
@@ -31,7 +27,7 @@ function App() {
             </Route>
           </Routes>
         </BrowserRouter>
-      </BudgetContext.Provider>
+      </BudgetProvider>
 
     </>
   )
